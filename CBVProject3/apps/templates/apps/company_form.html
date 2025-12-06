@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+{% extends 'apps/base.html' %}
+{% block body_block %}
+<h1>Company Insert/Update Form</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input class="btn btn-primary" type="submit" value="Save Record">
+</form>
+
+{% endblock %}

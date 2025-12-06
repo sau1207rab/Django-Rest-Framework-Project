@@ -1,0 +1,11 @@
+<body>
+  <div class="container">
+    <h1>Delete Confirmation</h1>
+    <p>Are you sure you want to delete "{{ object.title }}"?</p>
+    <form method="post">
+      {% csrf_token %}
+      <input type="submit" value="Confirm Delete">
+      <a href="/list/">Cancel</a>
+    </form>
+  </div>
+</body>

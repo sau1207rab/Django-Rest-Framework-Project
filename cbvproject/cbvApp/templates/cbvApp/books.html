@@ -1,0 +1,10 @@
+<body>
+  <div class="container">
+    <h1>All Books Information</h1>
+    <ol>
+      {% for book in books %}
+      <li><a href="/{{ book.id }}/">{{ book.title }}</a></li>
+      {% endfor %}
+    </ol>
+  </div>
+</body>

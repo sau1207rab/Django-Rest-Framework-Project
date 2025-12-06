@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Employee</title>
+    </head>
+    <body>
+        <h1>Employee List</h1>
+        {% if emp_list %}
+        <table border="3">
+            <thead>
+                <th>ENO</th>
+                <th>ENAME</th>
+                <th>ESAL</th>
+                <th>EADDR</th>
+            </thead>
+            {% for emp in emp_list %}
+            <tr>
+                <td>{{emp.eno}}</td>
+                <td>{{emp.ename}}</td>
+                <td>{{emp.eaddr}}</td>
+                <td>{{emp.eaddr}}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p>No Records Found !!!!</p>
+        {% endif %}
+    </body>
+</html>

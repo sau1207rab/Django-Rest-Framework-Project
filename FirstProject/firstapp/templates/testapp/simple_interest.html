@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Interest Calculator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        h2 {
+            margin-top: 30px;
+            color: #444;
+        }
+
+        .error {
+            color: red;
+            text-align: left;
+        }
+
+        .result p {
+            text-align: left;
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Simple Interest Calculator</h1>
+
+        <form method="get" action="{% url 'simple_interest' %}">
+            <label for="p">Principal Amount:</label>
+            <input type="number" name="p" id="p" step="any" required>
+
+            <label for="t">Time (in years):</label>
+            <input type="number" name="t" id="t" step="any" required>
+
+            <label for="r">Rate of Interest (%):</label>
+            <input type="number" name="r" id="r" step="any" required>
+
+            <button type="submit">Calculate</button>
+        </form>
+
+        {% if result %}
+            <h2>Result</h2>
+            <div class="result">
+                <p><strong>Principal:</strong> {{ p }}</p>
+                <p><strong>Time:</strong> {{ t }} years</p>
+                <p><strong>Rate:</strong> {{ r }}%</p>
+                <p><strong>Simple Interest:</strong> {{ si }}</p>
+                <p><strong>Total Amount:</strong> {{ total }}</p>
+            </div>
+        {% elif errors %}
+            <h2 class="error">Errors</h2>
+            <ul class="error">
+                {% for err in errors %}
+                    <li>{{ err }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+</body>
+</html>

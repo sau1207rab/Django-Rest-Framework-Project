@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+{% extends 'apps/base.html' %}
+{% block body_block %}
+<h1>{{ company.name }} Information</h1>
+
+<ul>
+    <li>Company Name: <strong>{{ company.name }}</strong></li>
+    <li>Company Location: <strong>{{ company.location }}</strong></li>
+    <li>Company CEO: <strong>{{ company.ceo }}</strong></li>
+</ul>
+
+<br>
+
+<a class="btn btn-warning" href="/update/{{ company.id }}/">✏ Update</a>
+<a class="btn btn-danger" href="/delete/{{ company.id }}/">🗑 Delete</a>
+<a class="btn btn-success" href="/">🏠 Back to List</a>
+
+{% endblock %}

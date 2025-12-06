@@ -1,0 +1,23 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Form</Form></title>
+    <link rel="stylesheet" href="{%static 'css/form1.css %static}">
+</head>
+<body>
+    <div class="container" align='center'>
+    {% if submitted %}
+       <h1>Student with the name:{{sname}} processed succeffully</h1>
+       <h2>Enter next student information</h2><hr>
+    {% else %}
+    <h1>Student Input Form</h1>
+    {% endif}
+        <form action="" method="post">
+            {{form.as_p}}
+            {% csrf_token %}
+            <input type="submit" value="Submit">
+        </form>
+    </div>
+</body>
+</html>

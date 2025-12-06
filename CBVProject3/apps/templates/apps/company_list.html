@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+{% extends 'apps/base.html' %}
+{% block body_block %}
+<h1>List Of All Companies</h1>
+
+<a class="btn btn-primary" href="/create/">➕ Add New Company</a>
+<br><br>
+
+<ul>
+    {% for company in company_list %}
+    <li>
+        <a href="/{{ company.id }}/">{{ company.name }}</a>
+    </li>
+    {% endfor %}
+</ul>
+
+{% endblock %}

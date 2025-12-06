@@ -1,0 +1,10 @@
+{% extends 'testapp/base.html' %}
+{% block body_block %}
+<h2>Update Employee</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-warning" type="submit">Update</button>
+</form>
+<a href="/" class="btn btn-secondary mt-3">Back</a>
+{% endblock %}

@@ -1,0 +1,27 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Display Items</title>
+</head>
+<body>
+    <h1>Your Cart</h1>
+    {% if cart %}
+    <table border="1">
+        <tr><th>Item</th><th>Quantity</th><th>Action</th></tr>
+        {% for item, quantity in cart.items %}
+        <tr>
+            <td>{{ item }}</td>
+            <td>{{ quantity }}</td>
+            <td><a href="{% url 'remove_item' item %}">Remove</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="{% url 'clear_cart' %}">Clear Cart</a>
+    {% else %}
+    <p>Your cart is empty.</p>
+    {% endif %}
+    <br>
+    <a href="{% url 'add_item' %}">Add More Items</a>
+</body>
+</html>

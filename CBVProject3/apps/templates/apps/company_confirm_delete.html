@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+{% extends 'apps/base.html' %}
+{% block body_block %}
+<h1>Delete Confirmation</h1>
+<hr>
+
+<p>Are you sure you want to delete <strong>{{ company.name }}</strong>?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <input class="btn btn-danger" type="submit" value="Delete">
+    <a class="btn btn-success" href="/{{ company.id }}/">Cancel</a>
+</form>
+
+{% endblock %}
